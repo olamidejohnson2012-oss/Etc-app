@@ -1,0 +1,74 @@
+Algorithm for Expense Tracker CLI App
+
+1. Initialize Application
+Start program.
+Load existing expense data from a file (e.g., expenses.json or expenses.csv).
+If file does not exist, create an empty expense list.
+
+
+2. Display Main Menu
+
+1. Add Expense
+2. View All Expenses
+3. View Summary (Total & Category-wise)
+4. Delete Expense
+5. Save & Exit
+
+3. Handle User Choice
+If choice = 1 (Add Expense):
+
+Prompt for:
+Date (default: today if empty)
+Description
+Category (e.g., Food, Transport, Bills)
+Amount (validate numeric and > 0)
+Append expense to list.
+If choice = 2 (View All Expenses):
+
+Display all expenses in a table format with ID, Date, Description, Category, Amount.
+If choice = 3 (View Summary):
+
+Calculate total expenses.
+Group expenses by category and sum amounts.
+Display totals.
+
+If choice = 4 (Delete Expense):
+
+Ask for expense ID.
+Remove matching entry if found.
+
+If choice = 5 (Save & Exit):
+
+Save expenses to file.
+Exit program.
+
+4. Data Storage
+Store expenses as a list of dictionaries:
+Json
+
+[
+  {"id": 1, "date": "2026-06-06", "description": "Lunch", "category": "Food", "amount": 12.50},
+  {"id": 2, "date": "2026-06-06", "description": "Bus Ticket", "category": "Transport", "amount": 3.20}
+]
+Save to JSON or CSV for persistence.
+
+5. Error Handling
+Validate numeric inputs for amount.
+Ensure category is not empty.
+Handle file read/write errors gracefully.
+Prevent duplicate IDs by auto-incrementing.
+
+6. Loop Until Exit
+After each operation, return to the main menu until the user chooses Exit.
+
+Libaries to use
+Rich
+json
+virtual enviroment
+functions
+try and except
+menu system
+File Handling
+
+Description
+Expense Tracker CLI App is a lightweight terminal Application designed to manage, view and track expenses with persistant storage using Json
