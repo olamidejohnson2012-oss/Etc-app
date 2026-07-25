@@ -59,6 +59,22 @@ def view_all_expenses():
     except Exception as e:
         print(f"An error occurred: {e}")
 
+def view_summary():
+    data =load_expenses()
+
+    if not data:
+        print("No available data")
+        return
+    
+    category_total = {}
+    for item in data:
+        category = item["category"]
+        amount = item["amount"]
+        category_total[category] = category_total.get(category, 0) + amount
+    
+    for category, total in category_total.items():
+        print(f"{category}: £{total:.2f}")
+
 
 def delete_expenses():
     try:
@@ -126,7 +142,7 @@ while True:
         elif choose == 2:
             view_all_expenses()
         elif choose == 3:
-            print("")
+            view_summary()
         elif choose == 4:
             delete_expenses()
         else:
