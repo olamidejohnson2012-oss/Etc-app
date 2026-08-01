@@ -1,13 +1,15 @@
 import json
 import random
+import rich
+from rich.panel import Panel
 from rich.console import Console
 from rich.table import Table
 console = Console()
 import os
 
 def menu():
-    console.print("Expense Tracker CLI", style="bold red")
-    print("_"*20)
+    from rich import print
+    print(Panel("[bold blue]Expense Tracker CLI[/bold blue]", title="Version 1", border_style="white"))
     console.print("Main Menu", style="bold red")
     console.print("1. Add Expense", style="bold red")
     console.print("2. View all expenses", style="bold red")
@@ -44,7 +46,6 @@ def add_expense():
         print("Failed to save expense")
 
 
-
 def view_all_expenses():
     """
     The function view_all_expenses() allows the user to view all expenses in JSON file
@@ -53,20 +54,27 @@ def view_all_expenses():
         with open(data_file, "r") as file:
             expenses = json.load(file)
 
-            if not expenses:
-                print("No expenses found.")
-                return
+        if not expenses:
+            print("No expenses found.")
+            return
 
-            table = Table(title="All expenses", show_lines=True)
-            table.add_column("ID")
-            table.add_column("Date")
-            table.add_column("Description")
-            table.add_column("Category")
-            table.add_column("Amount")
+        table = Table(title="All expenses", show_lines=True)
+        table.add_column("ID")
+        table.add_column("Date")
+        table.add_column("Description")
+        table.add_column("Category")
+        table.add_column("Amount")
 
-            for expense in expenses:
-                table.add_row(f"{expense.get("ID")}",f"{expense.get("Date")}", f"{expense.get("description")}",f"{expense.get("category")}",f"{ expense.get("amount")}")
+        for expense in expenses:
+            table.add_row(
+                str(expense.get('ID')),
+                str(expense.get('Date')), 
+                expense.get('description'),
+                expense.get('category'),
+                str(expense.get('amount'))
+                )
 
+        console.print(table)
     except FileNotFoundError:
         print("Error: Expense file does not exist.")
     except Exception as e:
@@ -76,11 +84,12 @@ def view_summary():
     """
     The function view_summary() shows the user the categories and the sum of the categories
     """
-    data =load_expenses()
+    data = load_expenses()
 
     if not data:
         print("No available data")
         return
+
     
     category_total = {}
     for item in data:
@@ -88,8 +97,17 @@ def view_summary():
         amount = item["amount"]
         category_total[category] = category_total.get(category, 0) + amount
     
-    for category, total in category_total.items():
-        print(f"{category}: £{total:.2f}")
+
+    table = Table(title="Summary", show_lines=True)
+    table.add_column("Category")
+    table.add_column("Category total")
+
+    for category, total in category_total.items(): 
+        table.add_row(
+            category,
+            str(total)
+        )
+    console.print(table)
 
 
 def delete_expenses():
@@ -178,3 +196,4 @@ while True:
     except Exception:
         False
     clear()
+
